@@ -17,7 +17,7 @@ and Wazuh SIEM.
 
 ## Network Architecture
 
-![Enterprise Network Architecture](architecture/network-architecture.png)
+![Enterprise Network Architecture](architecture/network-architecture%20%281%29.png)
 
 [View Architecture Documentation](architecture/README.md)
 
@@ -27,7 +27,7 @@ and Wazuh SIEM.
 |----------|------------------|------------|------|
 | DC01 | Windows Server 2025 | 192.168.100.10 | Active Directory, DNS, DHCP |
 | CLIENT01 | Windows 11 Enterprise | 192.168.100.100 | Domain Workstation |
-| WAZUH01 | Linux | 192.168.100.20 | Wazuh SIEM |
+| WAZUH01 | Ubuntu Server 24.04 LTS | 192.168.100.20 | Wazuh SIEM |
 
 ## Technologies Used
 
