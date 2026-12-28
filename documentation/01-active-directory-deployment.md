@@ -1,5 +1,7 @@
 # 01 — Active Directory Deployment
 
+[View DNS, trust repair and DHCP evidence](../screenshots/active-directory/)
+
 ## Objective
 
 Deploy a centralized Active Directory environment to manage

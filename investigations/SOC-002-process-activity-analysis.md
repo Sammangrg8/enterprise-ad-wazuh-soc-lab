@@ -192,12 +192,16 @@ wazuh.agent.name: "CLIENT01" AND process.name: "HOSTNAME.EXE"
 The refined query returned two matching events
 associated with the controlled execution.
 
-### Observed SIEM Results
+### Evidence and interpretation
+
+The [Wazuh results](../screenshots/wazuh/04-process-events.png) show two rows for PID 1364. The creation code is visible. A tooltip covers part of the other code, so the termination classification below also relies on the [Windows 4689 record](../screenshots/group-policy/05-event-query.png) and [exit details](../screenshots/group-policy/06-process-exit.png).
+
+### Process records
 
 | Event ID | Process | PID | Activity |
 |----------|---------|-----|----------|
 | 4688 | HOSTNAME.EXE | 1364 | Creation |
-| 4689 | HOSTNAME.EXE | 1364 | Termination |
+| 4689 (Windows) | HOSTNAME.EXE | 1364 | Termination |
 
 ## 9. Cross-Source Event Correlation
 
@@ -225,7 +229,7 @@ identifier in decimal format.
 | Process | HOSTNAME.EXE | HOSTNAME.EXE |
 | Process ID | 0x554 | 1364 |
 | Creation Event | 4688 | 4688 |
-| Termination Event | 4689 | 4689 |
+| Termination Event | 4689 | Second row, code partly obscured |
 
 The matching endpoint, executable name, process ID,
 and event sequence support correlation between the

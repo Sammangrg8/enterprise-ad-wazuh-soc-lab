@@ -4,13 +4,13 @@
 
 I built a three-machine lab in VMware Workstation Pro to investigate Windows security events. I configured Active Directory and Group Policy, collected events from two Windows hosts in Wazuh, and used PowerShell to check what happened on the workstation.
 
-[Investigations](#soc-investigations) · [Network diagram](#network-architecture) · [Deployment guides](#deployment-and-validation) · [PowerShell scripts](#powershell-automation) · [Troubleshooting](#troubleshooting)
+[Evidence index](screenshots/) · [Investigations](#soc-investigations) · [Network diagram](#network-architecture) · [Deployment guides](#deployment-and-validation) · [PowerShell scripts](#powershell-automation) · [Troubleshooting](#troubleshooting)
 
 ## SOC investigations
 
 | Case | What I found | Evidence |
 | --- | --- | --- |
-| [SOC-001 · Failed logon](investigations/SOC-001-failed-logon-analysis.md) | I reviewed Windows event 4625 and checked Wazuh for a failed sign-in on CLIENT01. Wazuh classified the test logon as low severity. | [Wazuh finding](screenshots/wazuh/03-client01-logon.png) |
+| [SOC-001 · Failed logon](investigations/SOC-001-failed-logon-analysis.md) | I reviewed Windows event 4625 on CLIENT01. Wazuh also showed a low-severity failed sign-in. The available fields do not confirm that both records describe the same attempt. | [Wazuh finding](screenshots/wazuh/03-client01-logon.png) |
 | [SOC-002 · Process activity](investigations/SOC-002-process-activity-analysis.md) | I traced `HOSTNAME.EXE` from creation to exit using events 4688 and 4689. Windows recorded PID `0x554`, which matches PID `1364` in Wazuh. | [Windows records](screenshots/group-policy/) · [Wazuh results](screenshots/wazuh/04-process-events.png) |
 | [SOC-003 · File integrity](investigations/SOC-003-file-integrity-monitoring.md) | I tracked a test file through creation, modification and deletion. Its size grew from 48 to 93 bytes and its SHA-256 hash changed. | [File history](screenshots/wazuh/06-file-integrity.png) |
 

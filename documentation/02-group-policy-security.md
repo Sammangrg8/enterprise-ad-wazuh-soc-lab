@@ -1,5 +1,7 @@
 # 02 — Group Policy and Workstation Security
 
+[View applied policies and process audit evidence](../screenshots/group-policy/)
+
 ## Objective
 
 Implement centralized workstation security policies using

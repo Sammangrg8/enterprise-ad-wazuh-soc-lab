@@ -1,57 +1,22 @@
-# Cybersecurity Home Lab — Technical Evidence
+# Lab evidence
 
-This directory contains screenshot evidence of infrastructure
-deployment, security monitoring, incident investigations,
-and PowerShell automation performed within the Gurung
-Technologies cybersecurity home lab.
+[Project overview](../README.md) · [Network diagram](../architecture/README.md)
 
-## 1. PowerShell Automation
+## Validation by system
 
-| Evidence | Verified Result |
-|----------|-----------------|
-| Active Directory Health Check | 5 of 5 checks passed |
-| Windows Security Event Analysis | 798 events analyzed |
-| Wazuh Agent Health Check | 7 of 7 checks passed |
-| File Integrity Verification | File modification detected |
+| Evidence | What the captures show |
+| --- | --- |
+| [Active Directory](active-directory/) | DNS resolution, trust repair, workstation OU, DHCP scope and renewed lease |
+| [Group Policy](group-policy/) | Three applied workstation policies, effective audit settings and process records |
+| [Wazuh](wazuh/) | Two active agents, Windows findings, process records, agent recovery and file changes |
+| [PowerShell](powershell/) | Five domain checks and seven agent checks passed. One run reviewed 798 events. A separate file test detected a hash mismatch. |
 
-## 2. Active Directory Infrastructure
+## Investigations
 
-- Domain controller configuration
-- DNS and DHCP configuration
-- Organizational Unit management
-- Domain workstation integration
-- Secure channel verification
+| Report | Selected evidence |
+| --- | --- |
+| [SOC-001 · Failed logon](../investigations/SOC-001-failed-logon-analysis.md) | [CLIENT01 failed sign-in finding](wazuh/03-client01-logon.png) |
+| [SOC-002 · Process activity](../investigations/SOC-002-process-activity-analysis.md) | [Creation](group-policy/04-process-creation.png) · [Exit](group-policy/06-process-exit.png) · [Wazuh records](wazuh/04-process-events.png) |
+| [SOC-003 · File integrity](../investigations/SOC-003-file-integrity-monitoring.md) | [File size, actions and SHA-256 values](wazuh/06-file-integrity.png) |
 
-## 3. Group Policy Security
-
-- Automatic workstation locking
-- Microsoft Defender configuration
-- Advanced audit policies
-- Applied Group Policy verification
-
-## 4. Wazuh SIEM Monitoring
-
-- Wazuh Manager service validation
-- Windows agent connectivity
-- Centralized security event collection
-- Process creation and termination monitoring
-- File integrity monitoring
-
-## 5. Security Investigations
-
-| Case ID | Investigation |
-|---------|---------------|
-| SOC-001 | Failed Windows Logon Analysis |
-| SOC-002 | Process Activity Analysis |
-| SOC-003 | File Integrity Monitoring |
-
-## Evidence Handling
-
-All screenshots are collected from a controlled virtual
-lab environment. Sensitive information, credentials,
-authentication tokens, and personal identifiers should
-be removed before publication.
-
----
-
-[Back to Project Overview](../README.md)
+These excerpts come from a controlled lab. Each folder explains what the captures establish and where further validation would be needed.

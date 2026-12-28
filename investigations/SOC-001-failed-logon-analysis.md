@@ -71,6 +71,10 @@ Format-List TimeCreated, Id, Message
 | Authentication Package | Negotiate |
 | Key Length | 0 |
 
+### Wazuh finding
+
+The [Wazuh finding](../screenshots/wazuh/03-client01-logon.png) shows a low-severity failed sign-in for `NoSuchLabUser927` on CLIENT01. The local event summary above lacks a timestamp and target account, so I cannot establish that it describes the same attempt. Matching the account and normalized timestamps would help confirm the connection.
+
 ## 5. Evidence Analysis
 
 ### Source Network Address

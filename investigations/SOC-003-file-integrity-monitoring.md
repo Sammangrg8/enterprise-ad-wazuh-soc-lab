@@ -294,6 +294,8 @@ wazuh.agent.name: "CLIENT01" AND file.path: *confidential.txt
 
 ## 10. Investigation Timeline
 
+[View the three Wazuh file records](../screenshots/wazuh/06-file-integrity.png)
+
 The following timestamps are displayed in Wazuh
 Discover on December 27, 2026.
 

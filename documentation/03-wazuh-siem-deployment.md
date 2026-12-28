@@ -35,7 +35,7 @@ components.
 The centralized monitoring server collects security
 telemetry from Windows systems within the lab.
 
-[View Network Architecture](../architecture/README.md)
+[View Network Architecture](../architecture/README.md) · [Review agent and event evidence](../screenshots/wazuh/)
 
 ## 3. Windows Agent Integration
 
@@ -263,7 +263,7 @@ wazuh.agent.name: "CLIENT01" AND file.path: *confidential.txt
 | Security Event | Result |
 |----------------|--------|
 | Process Creation — 4688 | Verified |
-| Process Termination — 4689 | Verified |
+| Process Termination — 4689 | [Windows event verified](../screenshots/group-policy/05-event-query.png). The [dashboard excerpt](../screenshots/wazuh/04-process-events.png) partly obscures the second event code. |
 | File Creation | Verified |
 | File Modification | Verified |
 | File Deletion | Verified |
